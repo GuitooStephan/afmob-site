@@ -1,0 +1,29 @@
+/* ==========================================================================
+   AFMOB — African Fashion Mob · main stylesheet
+   This file only imports the others, in this order:
+     base/        variables, reset, typography, utilities
+     layout/      header, footer, sections & grids
+     components/  reusable blocks (buttons, hero, photos, cards, gallery…)
+   Each page links this one file.
+   ========================================================================== */
+
+@import url("base/variables.css");
+@import url("base/reset.css");
+@import url("base/typography.css");
+
+@import url("layout/header.css");
+@import url("layout/footer.css");
+@import url("layout/sections.css");
+
+@import url("components/buttons.css");
+@import url("components/hero.css");
+@import url("components/photos.css");
+@import url("components/moments.css");
+@import url("components/stats.css");
+@import url("components/cards.css");
+@import url("components/gallery.css");
+@import url("components/lightbox.css");
+@import url("components/reveal.css");
+
+/* Utilities last so they can override component spacing */
+@import url("base/utilities.css");

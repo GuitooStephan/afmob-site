@@ -1,0 +1,54 @@
+/* ==========================================================================
+   VARIABLES — brand colours, fonts and spacing used everywhere
+   Change a value here and it updates across the whole site.
+   ========================================================================== */
+
+/* IvyPresto — titles
+   The family has no Regular weight, so titles use the Light cut:
+   upright = IvyPresto Text Light, italic = IvyPresto Display Light Italic.
+   Both are declared under one name so <span class="it"> switches to the
+   real italic instead of a slanted copy. Titles ask for weight 400/500;
+   the browser falls back to 300 (Light), the closest available weight. */
+@font-face {
+  font-family: "IvyPresto Display";
+  src: url("../../fonts/ivypresto-light.woff2") format("woff2");
+  font-weight: 300;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "IvyPresto Display";
+  src: url("../../fonts/ivypresto-light-italic.woff2") format("woff2");
+  font-weight: 300;
+  font-style: italic;
+  font-display: swap;
+}
+
+:root {
+  /* Brand palette (from "AFMOB Palette.pdf") */
+  --ink:   #211A1D;   /* near-black: text, dark sections */
+  --bur:   #791521;   /* burgundy: main brand colour */
+  --gold:  #EFBF04;   /* yellow: accents on dark, call-to-action band */
+  --grey:  #E6E6E9;   /* light grey: lines, soft backgrounds */
+  --white: #FFFFFF;
+  --muted: #8a8286;   /* secondary text */
+  --soft:  #5a5155;   /* body text on white when slightly softer */
+
+  /* Typography */
+  --serif: "IvyPresto Display", Georgia, "Times New Roman", serif;
+  --sans:  "League Spartan", system-ui, -apple-system, "Segoe UI", sans-serif;
+
+  /* Spacing: page side padding and vertical section padding */
+  --pad: 56px;
+  --sec: 130px;
+}
+
+/* Tablet */
+@media (max-width: 1100px) {
+  :root { --pad: 40px; --sec: 110px; }
+}
+
+/* Phone */
+@media (max-width: 820px) {
+  :root { --pad: 22px; --sec: 84px; }
+}

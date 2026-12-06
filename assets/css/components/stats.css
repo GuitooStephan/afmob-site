@@ -1,0 +1,36 @@
+/* ==========================================================================
+   STATS & EDITIONS — big yellow figures and the list of editions (dark band)
+   ========================================================================== */
+
+.stats {
+  display: grid; grid-template-columns: repeat(4, 1fr); gap: 40px;
+  padding: var(--sec) var(--pad);
+}
+.stat .n {
+  font-family: var(--serif); font-weight: 400;
+  font-size: clamp(64px, 7vw, 96px); line-height: 1;
+  color: var(--gold); white-space: nowrap;
+}
+.stat .cap { margin-top: 12px; opacity: .7; }
+
+.editions        { padding: 0 var(--pad) var(--sec); }
+.editions > .cap { margin-bottom: 28px; }
+.edition {
+  display: flex; justify-content: space-between; align-items: center; gap: 24px;
+  padding: 30px 0;
+  border-top: 1px solid rgba(255, 255, 255, .15);
+}
+.edition .d      { flex: none; width: 200px; opacity: .6; }
+.edition .t      { flex: 1; font-family: var(--serif); font-size: clamp(30px, 3.4vw, 48px); }
+.edition .t.soon { color: var(--gold); font-style: italic; }
+
+@media (max-width: 1100px) {
+  .stats { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (max-width: 820px) {
+  .stats { gap: 32px 20px; }
+  .stat .n { font-size: clamp(44px, 13vw, 64px); }
+  .edition { flex-wrap: wrap; gap: 8px 16px; padding: 22px 0; }
+  .edition .d { width: 100%; }
+}

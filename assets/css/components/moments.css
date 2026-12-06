@@ -1,0 +1,24 @@
+/* ==========================================================================
+   MOMENTS — row of tall photo panels on the home page.
+   The wide centre panel plays the vertical video.
+   On phones the panels become a horizontal swipe carousel.
+   ========================================================================== */
+
+.moments { display: flex; height: 680px; }
+.moments .panel     { position: relative; flex: 1; }
+.moments .panel.big { flex: 2.2; }
+.moments .lbl {
+  position: absolute; left: 20px; bottom: 20px;
+  color: var(--white); text-shadow: 0 1px 8px rgba(0, 0, 0, .4);
+  opacity: 0; transition: opacity .4s;
+}
+.moments .panel:hover .lbl, .moments .panel.on .lbl { opacity: 1; }
+
+@media (max-width: 820px) {
+  .moments {
+    height: auto; gap: 8px; padding: 0 var(--pad);
+    overflow-x: auto; scroll-snap-type: x mandatory; -webkit-overflow-scrolling: touch;
+  }
+  .moments .panel, .moments .panel.big { flex: 0 0 72%; height: 460px; scroll-snap-align: center; }
+  .moments .lbl { opacity: 1; }
+}

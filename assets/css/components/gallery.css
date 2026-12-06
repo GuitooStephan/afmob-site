@@ -1,0 +1,31 @@
+/* ==========================================================================
+   GALLERY — photo grids that open full screen (see modules/lightbox.js)
+   .gal       one big photo + four small (editions with 5 photos)
+   .preview   four offset photos (home "En images")
+   Each photo is a <button data-full="…"> so it works with the keyboard too.
+   ========================================================================== */
+
+.gal { display: grid; grid-template-columns: 2fr 1fr 1fr; grid-template-rows: 300px 300px; gap: 12px; }
+.gal .ph:first-child { grid-row: span 2; }
+
+.preview { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+.preview .ph { height: 420px; }
+.preview .ph:nth-child(even) { margin-top: 60px; }
+
+/* Photo buttons: no default button look, zoom cursor */
+.gal button, .preview button {
+  all: unset; display: block; width: 100%; height: 100%; cursor: zoom-in;
+}
+.gal button:focus-visible, .preview button:focus-visible { outline: 2px solid var(--gold); outline-offset: -2px; }
+
+@media (max-width: 1100px) {
+  .preview { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (max-width: 820px) {
+  .gal { grid-template-columns: 1fr 1fr; grid-template-rows: none; grid-auto-rows: 220px; }
+  .gal .ph:first-child { grid-column: span 2; grid-row: auto; }
+  .preview { gap: 10px; }
+  .preview .ph { height: 260px; }
+  .preview .ph:nth-child(even) { margin-top: 30px; }
+}

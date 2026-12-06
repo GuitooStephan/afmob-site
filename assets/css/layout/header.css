@@ -1,0 +1,89 @@
+/* ==========================================================================
+   HEADER — logo, main menu, ticket button and the phone menu
+   The header sits over the hero. Once you scroll past the hero, JavaScript
+   (modules/header.js) adds .is-solid: white bar + dark logo.
+   ========================================================================== */
+
+.site-header {
+  position: absolute; top: 0; left: 0; right: 0; z-index: 20;
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 24px var(--pad);
+  color: var(--white);
+  transition: background .35s, color .35s, padding .35s, box-shadow .35s;
+}
+
+/* Two logos: light on dark backgrounds, dark on the white bar */
+.site-header .logo img { width: 150px; height: auto; }
+.site-header .logo .dark { display: none; }
+
+/* Desktop menu */
+.site-nav { display: flex; gap: 30px; }
+.site-nav a { position: relative; padding: 6px 0; }
+.site-nav a[aria-current="page"] { color: var(--gold); }
+.site-nav a::after {                       /* underline that grows on hover */
+  content: ""; position: absolute; left: 0; right: 100%; bottom: 0;
+  height: 1px; background: currentColor; transition: right .3s;
+}
+.site-nav a:hover::after { right: 0; }
+
+/* Solid state (after scrolling past the hero) */
+.site-header.is-solid {
+  position: fixed;
+  padding: 14px var(--pad);
+  background: rgba(255, 255, 255, .97);
+  color: var(--ink);
+  box-shadow: 0 1px 0 var(--grey), 0 8px 24px rgba(33, 26, 29, .06);
+  animation: header-drop .35s ease;
+}
+.site-header.is-solid .logo img   { width: 120px; }
+.site-header.is-solid .logo .light { display: none; }
+.site-header.is-solid .logo .dark  { display: block; }
+.site-header.is-solid .site-nav a[aria-current="page"] { color: var(--bur); }
+.site-header.is-solid .br--gold { color: var(--bur); }
+@keyframes header-drop { from { transform: translateY(-100%); } to { transform: none; } }
+
+/* Burger button (phone only) */
+.burger {
+  display: none; width: 44px; height: 44px; padding: 8px;
+  background: none; border: 0; color: inherit; cursor: pointer;
+}
+.burger span {
+  display: block; height: 1.5px; margin: 6px 0; background: currentColor;
+  transition: transform .3s, opacity .3s;
+}
+.menu-open .burger span:nth-child(1) { transform: translateY(7.5px) rotate(45deg); }
+.menu-open .burger span:nth-child(2) { opacity: 0; }
+.menu-open .burger span:nth-child(3) { transform: translateY(-7.5px) rotate(-45deg); }
+
+/* Full-screen phone menu (opened by modules/mobile-menu.js) */
+.mobile-menu {
+  position: fixed; inset: 0; z-index: 19;
+  display: flex; flex-direction: column; justify-content: center; gap: 8px;
+  padding: 100px 32px 40px;
+  background: var(--ink); color: var(--white);
+  opacity: 0; visibility: hidden; transition: opacity .3s, visibility .3s;
+}
+.mobile-menu a { font-family: var(--serif); font-size: 44px; line-height: 1.15; }
+.mobile-menu a[aria-current="page"] { color: var(--gold); }
+.mobile-menu .br { margin-top: 28px; align-self: flex-start; font-family: var(--sans); font-size: 12px; }
+.menu-open .mobile-menu { opacity: 1; visibility: visible; }
+.menu-open .site-header { position: fixed; background: transparent; box-shadow: none; color: var(--white); }
+.menu-open .site-header .logo .light { display: block; }
+.menu-open .site-header .logo .dark  { display: none; }
+
+@media (max-width: 1100px) {
+  .site-nav { gap: 20px; }
+}
+
+@media (max-width: 820px) {
+  .site-nav, .site-header > .br { display: none; }
+  .burger { display: block; }
+  .site-header { padding: 16px var(--pad); }
+  .site-header .logo img { width: 118px; }
+  .site-header.is-solid { padding: 10px var(--pad); }
+  .site-header.is-solid .logo img { width: 100px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .site-header.is-solid { animation: none; }
+}

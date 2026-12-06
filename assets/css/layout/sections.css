@@ -1,0 +1,80 @@
+/* ==========================================================================
+   SECTIONS & GRIDS — page bands, section headings and column layouts
+   ========================================================================== */
+
+/* A full-width band with vertical padding */
+.sec        { padding: var(--sec) var(--pad); }
+.sec--flush { padding: var(--sec) 0; }          /* no side padding (edge-to-edge content) */
+.sec--dark  { background: var(--ink);  color: var(--white); }
+.sec--bur   { background: var(--bur);  color: var(--white); }
+.sec--gold  { background: var(--gold); color: var(--ink); }
+.sec--grey  { background: var(--grey); }
+.wrap       { padding-left: var(--pad); padding-right: var(--pad); }
+
+/* Section heading: label + title on the left, optional button on the right */
+.head {
+  display: flex; justify-content: space-between; align-items: flex-end;
+  gap: 24px; flex-wrap: wrap;
+  margin-bottom: 56px;
+}
+.head .cap   { margin-bottom: 14px; }
+.head--flat  { margin: 0; align-items: center; }   /* used in coloured call-to-action bands */
+
+/* Call-to-action band title (yellow band at the bottom of pages) */
+.cta-title { font-size: clamp(44px, 6vw, 76px); }
+
+/* Columns */
+.grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; }
+.grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+.grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; }
+.grid-2--wide-gap { gap: 80px; align-items: center; }
+.grid-2--2-1 { grid-template-columns: 2fr 1fr; gap: 16px; }   /* big left, small right */
+.grid-2--3-2 { grid-template-columns: 3fr 2fr; gap: 80px; }
+
+/* Two images stacked on top of each other, filling the column height */
+.stack-2 { display: grid; grid-template-rows: 1fr 1fr; gap: 16px; height: 620px; }
+
+/* Three text columns (L'AFMOB mission block) */
+.cols-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 56px; }
+.cols-3 .cap { margin-bottom: 20px; color: var(--gold); }
+.cols-3 p    { font-size: 17px; line-height: 1.65; opacity: .9; }
+.cols-3 .li  { padding-bottom: 14px; margin-bottom: 14px; border-bottom: 1px solid rgba(255, 255, 255, .2); }
+
+/* Split block: image on one side, text on the other (Experience / Pop-Up on home) */
+.split { display: grid; grid-template-columns: 1fr 1fr; min-height: 820px; }
+.split__text {
+  display: flex; flex-direction: column; justify-content: center;
+  padding: 110px 80px;
+}
+.split__text .cap { margin-bottom: 20px; }
+.split__text p    { font-size: 18px; }
+.split__title {
+  margin-bottom: 28px;
+  font-family: var(--serif); font-weight: 400;
+  font-size: clamp(56px, 6.6vw, 96px); line-height: .92;
+}
+
+/* "Après-midi / Soirée" two-part block inside the burgundy Experience split */
+.parts { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-bottom: 40px; }
+.parts > div { padding-top: 16px; border-top: 1px solid rgba(255, 255, 255, .35); }
+.parts .cap  { margin-bottom: 6px; opacity: .7; }
+.parts .serif { font-size: 32px; }
+
+@media (max-width: 1100px) {
+  .grid-4 { grid-template-columns: repeat(2, 1fr); }
+  .split__text { padding: 80px 48px; }
+}
+
+@media (max-width: 820px) {
+  .grid-2, .grid-3, .cols-3,
+  .grid-2--2-1, .grid-2--3-2 { grid-template-columns: 1fr; }
+  .grid-2--2-1 { gap: 16px; }
+  .grid-2--3-2, .grid-2--wide-gap { gap: 56px; }
+  .grid-4 { grid-template-columns: 1fr 1fr; gap: 16px; }
+  .stack-2 { height: auto; grid-template-rows: none; grid-template-columns: 1fr 1fr; }
+  .stack-2 .ph { height: 220px; }
+  .split { grid-template-columns: 1fr; min-height: 0; }
+  .split > .parallax, .split > .duo { order: -1; }   /* image first on phones */
+  .split > .parallax { height: 420px; }
+  .split__text { padding: 64px var(--pad); }
+}
