@@ -6,11 +6,19 @@
   <title>AFMOB — African Fashion Mob · La mode africaine à la rencontre du monde</title>
   <meta name="description" content="African Fashion Mob (AFMOB) : association parisienne qui célèbre la mode africaine. AFMOB Experience (MOB + Runway Night), Pop-Up Store et rendez-vous communautaires.">
   <link rel="canonical" href="https://africanfashionmob.com/">
+  <!-- Same page in the other language (tells Google which page translates which) -->
+  <link rel="alternate" hreflang="fr" href="https://africanfashionmob.com/">
+  <link rel="alternate" hreflang="en" href="https://africanfashionmob.com/en/">
+  <link rel="alternate" hreflang="x-default" href="https://africanfashionmob.com/">
+
+  <!-- Language: follow the browser's language unless the visitor chose with the FR | EN switch -->
+  <script>(function(){try{if(/bot|crawl|spider|slurp|facebookexternalhit|lighthouse/i.test(navigator.userAgent))return;var c=localStorage.getItem('afmob-lang'),b=((navigator.languages&&navigator.languages[0])||navigator.language||'').slice(0,2).toLowerCase(),w=c||(b==='fr'?'fr':'en');if(w!=='fr')location.replace('en/'+location.hash);}catch(e){}})();</script>
 
   <!-- Sharing preview (WhatsApp, Instagram, LinkedIn…) -->
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="AFMOB — African Fashion Mob">
   <meta property="og:locale" content="fr_FR">
+  <meta property="og:locale:alternate" content="en_GB">
   <meta property="og:url" content="https://africanfashionmob.com/">
   <meta property="og:title" content="AFMOB — African Fashion Mob · La mode africaine à la rencontre du monde">
   <meta property="og:description" content="African Fashion Mob (AFMOB) : association parisienne qui célèbre la mode africaine. AFMOB Experience (MOB + Runway Night), Pop-Up Store et rendez-vous communautaires.">
@@ -45,10 +53,13 @@
     <a href="galerie/">Galerie</a>
     <a href="contact/">Contact</a>
   </nav>
-  <a class="br br--gold" href="experience/#prochaine">Billetterie</a>
-  <button class="burger" aria-label="Menu" aria-expanded="false" aria-controls="mobile-menu">
-    <span></span><span></span><span></span>
-  </button>
+  <div class="header-end">
+    <div class="lang cap"><span aria-current="true">FR</span><span class="lang__sep" aria-hidden="true">|</span><a href="en/" hreflang="en" lang="en" data-lang="en" aria-label="English version">EN</a></div>
+    <a class="br br--gold" href="experience/#prochaine">Billetterie</a>
+    <button class="burger" aria-label="Menu" aria-expanded="false" aria-controls="mobile-menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
 </header>
 
 <!-- Phone menu (opened by the burger button) -->
@@ -60,6 +71,7 @@
   <a href="galerie/">Galerie</a>
   <a href="contact/">Contact</a>
   <a class="br br--gold" href="experience/#prochaine">Billetterie</a>
+  <div class="lang cap"><span aria-current="true">FR</span><span class="lang__sep" aria-hidden="true">|</span><a href="en/" hreflang="en" lang="en" data-lang="en" aria-label="English version">EN</a></div>
 </div>
 
 <main id="main">

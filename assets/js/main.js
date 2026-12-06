@@ -11,6 +11,7 @@ import { initHeroVideo }  from './modules/hero-video.js';
 import { initReveal }     from './modules/reveal.js';
 import { initParallax }   from './modules/parallax.js';
 import { initLightbox }   from './modules/lightbox.js';
+import { initLangSwitch } from './modules/lang.js';
 
 initHeader();      // white bar + dark logo after scrolling past the hero
 initMobileMenu();  // burger menu on phones
@@ -18,3 +19,4 @@ initHeroVideo();   // play only the visible video (wide on desktop, vertical on 
 initReveal();      // fade-in on scroll + B&W photos turn to colour on touch screens
 initParallax();    // gentle image movement on large screens
 initLightbox();    // full-screen photos in the galleries
+initLangSwitch();  // remember the FR | EN choice

@@ -2,7 +2,7 @@
 
 Website of **AFMOB — African Fashion Mob**, a Paris-based association (loi 1901) that promotes African and Afro-diasporic fashion.
 
-It's a static site: plain HTML, CSS and JavaScript, with no framework and no build step. It's hosted on **GitHub Pages** from the `main` branch. The `CNAME` file points it to `africanfashionmob.com`.
+It's a static site: plain HTML, CSS and JavaScript, with no framework. The pages are written by one small Python script, `tools/build.py`, in **French** (`/`) and **English** (`/en/`). It's hosted on **GitHub Pages** from the `main` branch. The `CNAME` file points it to `africanfashionmob.com`.
 
 ## Pages
 
@@ -18,11 +18,26 @@ Each page is a folder with an `index.html`, so the URLs look clean (`/pop-up/`, 
 | `/contact/` | `contact/index.html` | Ways to take part + one email address per topic |
 | `/official/` | `official/index.html` | Legal identity + mentions légales. **Google for Nonprofits checks this page: keep the URL.** |
 
-The **header** and **footer** are copied into every page. If you change a menu link, change it in all 7 files. Each block starts with a comment such as `<!-- ===== HEADER … ===== -->`, so they're easy to find.
+Each page also exists in English under `/en/` (`/en/about/`, `/en/pop-up/`…). The **FR | EN** switch in the header goes to the same page in the other language.
+
+## Editing text (French and English)
+
+**Don't edit the `index.html` files by hand.** They're generated, and the next build would overwrite your change. Instead:
+
+1. Open `tools/build.py`. Every piece of text is written as `L('French', 'English')`. Search for the sentence and change both sides.
+2. Run `python3 tools/build.py` from the repo folder. It rewrites all 14 pages (7 French + 7 English).
+3. Commit and push.
+
+Links (emails, Instagram, Pic-Time…) are at the top of `build.py`. The header and footer are written once in it, so a menu change applies to every page.
+
+**Language choice:** on a visitor's first visit, a small script in each page's `<head>` picks the language from their browser: a French browser gets French, any other gets English. Once they click FR or EN, that choice is remembered in their browser and wins. Search engines are never redirected, and `/official/` is never redirected. Each page also tells Google which page translates it (`hreflang` tags).
 
 ## Folder structure
 
 ```
+tools/
+  build.py                ← writes every page (FR + EN): all the text lives here
+en/                       ← English pages (generated, same structure as the French ones)
 assets/
   css/
     main.css              ← the only file the pages link; it imports the others in order
@@ -55,6 +70,7 @@ assets/
       reveal.js           ← fade-in + colour-on-scroll for touch screens
       parallax.js         ← image movement on large screens
       lightbox.js         ← full-screen gallery viewer
+      lang.js             ← remembers the FR | EN choice
   img/
     brand/                ← AFMOB logos (light = for dark backgrounds, dark = for white)
     brands/               ← logos of brands quoted in testimonials
@@ -78,9 +94,9 @@ To swap in the purchased files, keep the same names and convert .otf → .woff2:
 `python3 -c "from fontTools.ttLib import TTFont; f=TTFont('in.otf'); f.flavor='woff2'; f.save('out.woff2')"`
 (needs `pip3 install fonttools brotli`).
 
-**Ticket link (Billetterie)** → the header button and "Réserver ma place" currently point to `experience/#prochaine`. Replace those `href`s with the ticketing URL. Also replace the "Billetterie bientôt disponible" button in `experience/index.html`.
+**Ticket link (Billetterie)** → in `tools/build.py`, the `tickets()` function points to `experience/#prochaine`. Make it return the ticketing URL, replace the "Billetterie bientôt disponible" button in `experience()`, then rebuild.
 
-**Reopening a Tally form**: the Participer buttons send an email while the forms are closed. Swap the `mailto:` link back to the form:
+**Reopening a Tally form**: the Participer buttons send an email while the forms are closed. In `tools/build.py`, make the matching `MAIL_…()` function return the form link instead, then rebuild:
 
 | Button | Email now | Tally form |
 |---|---|---|
@@ -90,7 +106,7 @@ To swap in the purchased files, keep the same names and convert .otf → .woff2:
 | Partenaires & sponsors | pro@ | `https://tally.so/r/68k5jY` |
 | Mannequin (disabled for now) | — | `https://tally.so/r/QK5JRk` |
 
-**Add a photo to a gallery** (`galerie/index.html`): copy one `<div class="ph bw"><button data-full="…">…</button></div>` block and change the image paths. `data-full` is the large image shown in full screen. The first photo of a `.gal` grid is shown big.
+**Add a photo to a gallery**: in `tools/build.py`, function `galerie()`, add `(path, L('French caption', 'English caption'))` to the edition's list, then rebuild. The first photo of each grid is shown big.
 
 **Black & white photos**: any `.ph` with the class `bw` is black and white until hovered. Remove `bw` to keep a photo in colour.
 
