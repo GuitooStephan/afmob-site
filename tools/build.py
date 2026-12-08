@@ -323,7 +323,7 @@ def home():
     c = 'home'
     media = video(c, 'hero-wide', 'wide', eager=True) + '\n' + video(c, 'hero-tall', 'tall', eager=True)
     side = f'''<p class="cap">{L('Prochain événement', 'Next event')}</p>
-<p class="when">AFMOB Experience · {L('22 mai 2027', '22 May 2027')}</p>
+<p class="when">AFMOB Experience · {L('29 mai 2027', '29 May 2027')}</p>
 <div class="btns btns--end">
   <a class="br br--gold" href="{tickets(c)}">{L('Réserver ma place', 'Book my spot')}</a>
   <a class="br" href="{MAIL_PARTNER()}">{L('Devenir partenaire', 'Become a partner')}</a>
@@ -372,7 +372,7 @@ def home():
       <div><p class="cap">{L('Après-midi', 'Afternoon')}</p><p class="serif">Le MOB</p></div>
       <div><p class="cap">{L('Soirée', 'Evening')}</p><p class="serif">Runway Night</p></div>
     </div>
-    <p class="mb-4">{L('Prochaine édition', 'Next edition')} · <b class="strong">{L('22 mai 2027', '22 May 2027')} · Paris</b></p>
+    <p class="mb-4">{L('Prochaine édition', 'Next edition')} · <b class="strong">{L('29 mai 2027', '29 May 2027')} · Paris</b></p>
     <div><a class="br" href="{url(c, 'experience')}">{L('Découvrir', 'Discover')}</a></div>
   </div>
 </section>
@@ -384,7 +384,7 @@ def home():
     <h2 class="split__title">Pop-Up<br><span class="it">Store</span></h2>
     <p class="quote mb-2">{q(E(t[2]))}</p>
     <p class="cap c-muted mb-5">{E(t[1])} · Pop-Up The Lounge Edition</p>
-    <p class="mb-4">{L('Prochain pop-up', 'Next pop-up')} · <b class="strong">{L('5 &amp; 6 juin 2027', '5 &amp; 6 June 2027')}</b></p>
+    <p class="mb-4">{L('Prochain pop-up', 'Next pop-up')} · <b class="strong">{L('12 &amp; 13 juin 2027', '12 &amp; 13 June 2027')}</b></p>
     <div><a class="br br--bur" href="{url(c, 'popup')}">{L('Découvrir', 'Discover')}</a></div>
   </div>
   <div class="duo">
@@ -415,7 +415,7 @@ def home():
 
 def experience():
     c = 'experience'
-    side = (f'<p class="cap">{L("Prochaine édition", "Next edition")}</p>\n<p class="when">{L("22 mai 2027", "22 May 2027")} · Paris</p>\n'
+    side = (f'<p class="cap">{L("Prochaine édition", "Next edition")}</p>\n<p class="when">{L("29 mai 2027", "29 May 2027")} · Paris</p>\n'
             f'<a class="br br--gold" href="#prochaine">{L("Réserver ma place", "Book my spot")}</a>')
     creators = '\n'.join(f'<div class="creator-name rv">\n  <span class="cap c-bur">{i + 1:02d}</span>\n  <p class="serif">{E(n)}</p>\n</div>' for i, n in enumerate(CREATORS))
     body = f'''{hero(L('Événement signature · une journée · chaque année', 'Signature event · one day · every year'), 'AFMOB <span class="it">Experience</span>',
@@ -469,7 +469,7 @@ def experience():
 <!-- ===== NEXT EDITION (ticket link goes here when ticketing opens) ===== -->
 <section class="sec center" id="prochaine">
   <p class="cap c-bur mb-3">{L('Prochaine édition', 'Next edition')}</p>
-  <h2 class="h1 mb-2">{L('22 mai 2027', '22 May 2027')}</h2>
+  <h2 class="h1 mb-2">{L('29 mai 2027', '29 May 2027')}</h2>
   <p class="serif it c-muted quote mb-5">{L('Paris · Thème à annoncer', 'Paris · Theme to be announced')}</p>
   <span class="br br--bur" aria-disabled="true">{L('Billetterie bientôt disponible', 'Tickets available soon')}</span>
 </section>
@@ -488,13 +488,13 @@ def experience():
   </div>
 </section>'''
     return page(c, 'AFMOB Experience',
-                L("AFMOB Experience : l'événement signature de l'AFMOB, une journée chaque année. Le MOB l'après-midi, la Runway Night le soir. Prochaine édition le 22 mai 2027 à Paris.",
-                  "AFMOB Experience: AFMOB's signature event, one day every year. Le MOB in the afternoon, Runway Night in the evening. Next edition on 22 May 2027 in Paris."),
+                L("AFMOB Experience : l'événement signature de l'AFMOB, une journée chaque année. Le MOB l'après-midi, la Runway Night le soir. Prochaine édition le 29 mai 2027 à Paris.",
+                  "AFMOB Experience: AFMOB's signature event, one day every year. Le MOB in the afternoon, Runway Night in the evening. Next edition on 29 May 2027 in Paris."),
                 body, TISSAGES + 'runway-229')
 
 def popup():
     c = 'popup'
-    side = (f'<p class="cap">{L("Prochain pop-up", "Next pop-up")}</p>\n<p class="when">{L("5 &amp; 6 juin 2027", "5 &amp; 6 June 2027")}</p>\n'
+    side = (f'<p class="cap">{L("Prochain pop-up", "Next pop-up")}</p>\n<p class="when">{L("12 &amp; 13 juin 2027", "12 &amp; 13 June 2027")}</p>\n'
             f'<a class="br br--gold" href="#prochain">{L("En savoir plus", "Learn more")}</a>')
     unique = [('01', L('Pièces vivantes', 'Living pieces'), L('Des mannequins portent les créations des créateurs et évoluent parmi les visiteurs.', "Models wear the designers' creations and move among the visitors.")),
               ('02', L('Une sélection exigeante', 'A careful selection'), L('Créateurs sélectionnés sur dossier : un seul univers par catégorie.', 'Designers selected by application: one style per category.')),
@@ -517,7 +517,7 @@ def popup():
   <div class="grid-2 grid-2--wide-gap">
     <div>
       <p class="cap c-bur mb-2">{L('Prochain pop-up', 'Next pop-up')}</p>
-      <h2 class="h2 mb-4">{L('5 &amp; 6 juin <span class="it">2027</span>', '5 &amp; 6 June <span class="it">2027</span>')}</h2>
+      <h2 class="h2 mb-4">{L('12 &amp; 13 juin <span class="it">2027</span>', '12 &amp; 13 June <span class="it">2027</span>')}</h2>
       <p class="lede c-soft">{L('Lieu et programme bientôt annoncés. Suivez-nous sur Instagram pour être prévenu en premier.',
                                 'Venue and programme coming soon. Follow us on Instagram to be the first to know.')}</p>
       <div class="btns mt-5">
@@ -548,8 +548,8 @@ def popup():
 
 {cta_band(L('Exposer', 'Exhibit'), L('au prochain pop-up ?', 'at the next pop-up?'), L('Candidater', 'Apply'), MAIL_EXPO())}'''
     return page(c, 'Pop-Up Store',
-                L("AFMOB Pop-Up Store : des créateurs afro et afro-diasporiques en vente directe, expositions, DJ sets et rencontres. Prochain pop-up les 5 & 6 juin 2027.",
-                  "AFMOB Pop-Up Store: African and Afro-diaspora designers, direct sales, exhibitions, DJ sets and meetups. Next pop-up on 5 & 6 June 2027."),
+                L("AFMOB Pop-Up Store : des créateurs afro et afro-diasporiques en vente directe, expositions, DJ sets et rencontres. Prochain pop-up les 12 & 13 juin 2027.",
+                  "AFMOB Pop-Up Store: African and Afro-diaspora designers, direct sales, exhibitions, DJ sets and meetups. Next pop-up on 12 & 13 June 2027."),
                 body, POPUP + '08186')
 
 def about():
