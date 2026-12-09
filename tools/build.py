@@ -33,7 +33,8 @@ def mail(address, subject_fr, subject_en):
 def MAIL_EXPO():     return mail('mode@africanfashionmob.com', 'Exposer au Pop-Up AFMOB', 'Exhibit at the AFMOB Pop-Up')
 def MAIL_DEFILE():   return mail('mode@africanfashionmob.com', 'Candidature Runway Night', 'Runway Night application')
 def MAIL_BENEVOLE(): return mail('contact@africanfashionmob.com', 'Devenir bénévole AFMOB', 'Volunteering with AFMOB')
-def MAIL_PARTNER():  return mail('pro@africanfashionmob.com', 'Partenariat AFMOB', 'AFMOB partnership')
+PARTNER_FORM = 'https://tally.so/r/0VxzdQ'   # Tally « Devenir partenaire 2027 » (opened 9 Dec 2026)
+def MAIL_PARTNER():  return PARTNER_FORM
 IG = 'https://www.instagram.com/african.fashion.mob'
 TT = 'https://www.tiktok.com/@african.fashion.m'
 WA = 'https://wa.me/33605594956'
@@ -326,7 +327,7 @@ def home():
 <p class="when">AFMOB Experience · {L('29 mai 2027', '29 May 2027')}</p>
 <div class="btns btns--end">
   <a class="br br--gold" href="{tickets(c)}">{L('Réserver ma place', 'Book my spot')}</a>
-  <a class="br" href="{MAIL_PARTNER()}">{L('Devenir partenaire', 'Become a partner')}</a>
+  <a class="br" href="{MAIL_PARTNER()}"{ext(MAIL_PARTNER())}>{L('Devenir partenaire', 'Become a partner')}</a>
 </div>'''
     legal = f'\n  <p class="hero__legal cap">{L("Association loi 1901", "Non-profit association")} · RNA W921011593 · SIREN 100 414 127 · Clamart</p>'
     moments = [(TISSAGES + 'mob-006', L('Le MOB · quais de Seine', 'Le MOB · Seine riverbanks')), (TISSAGES + 'mob-039', "Tissages d'Afrique"),
@@ -482,7 +483,7 @@ def experience():
       <h2 class="h2">{L('Devenez notre <span class="it">premier partenaire officiel.</span>', 'Become our <span class="it">first official partner.</span>')}</h2>
     </div>
     <div class="right">
-      <a class="br br--bur" href="{MAIL_PARTNER()}">{L("Écrire à l'équipe", 'Email the team')}</a>
+      <a class="br br--bur" href="{MAIL_PARTNER()}"{ext(MAIL_PARTNER())}>{L('Devenir partenaire', 'Become a partner')}</a>
       <p class="address">pro@africanfashionmob.com</p>
     </div>
   </div>
