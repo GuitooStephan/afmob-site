@@ -32,7 +32,8 @@ def mail(address, subject_fr, subject_en):
     return f'mailto:{address}?subject={quote(L(subject_fr, subject_en))}'
 def MAIL_EXPO():     return mail('mode@africanfashionmob.com', 'Exposer au Pop-Up AFMOB', 'Exhibit at the AFMOB Pop-Up')
 def MAIL_DEFILE():   return mail('mode@africanfashionmob.com', 'Candidature Runway Night', 'Runway Night application')
-def MAIL_BENEVOLE(): return mail('contact@africanfashionmob.com', 'Devenir bénévole AFMOB', 'Volunteering with AFMOB')
+VOLUNTEER_FORM = 'https://tally.so/r/8NKVyk'  # Tally « Bénévoles 2027 » (opened 9 Dec 2026)
+def MAIL_BENEVOLE(): return VOLUNTEER_FORM
 PARTNER_FORM = 'https://tally.so/r/0VxzdQ'   # Tally « Devenir partenaire 2027 » (opened 9 Dec 2026)
 def MAIL_PARTNER():  return PARTNER_FORM
 IG = 'https://www.instagram.com/african.fashion.mob'
@@ -658,7 +659,7 @@ def contact():
                 ('Bénévole', L("Organisation, logistique ou défilé : rejoignez l'équipe.", 'Volunteer for organisation, logistics or the show: join the team.'), L('Nous aider', 'Help us'), MAIL_BENEVOLE())]
     cards = '\n'.join(
         f'<div class="line-card">\n  <div>\n    <p class="t">{E(t)}</p>\n    <p>{E(d)}</p>\n  </div>\n  <div class="btns">\n    '
-        + (f'<a class="br br--bur br--sm" href="{u}">{b}</a>' if u else f'<span class="br br--sm" aria-disabled="true">{b}</span>')
+        + (f'<a class="br br--bur br--sm" href="{u}"{ext(u)}>{b}</a>' if u else f'<span class="br br--sm" aria-disabled="true">{b}</span>')
         + '\n  </div>\n</div>' for t, d, b, u in profiles)
     mails = [(L('Général', 'General'), 'contact@africanfashionmob.com'), (L('Partenariats, presse, lieux', 'Partnerships, press, venues'), 'pro@africanfashionmob.com'),
              (L('Créateurs', 'Designers'), 'mode@africanfashionmob.com')]
