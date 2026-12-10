@@ -35,6 +35,7 @@ def MAIL_DEFILE():   return mail('mode@africanfashionmob.com', 'Candidature Runw
 VOLUNTEER_FORM = 'https://tally.so/r/8NKVyk'  # Tally « Bénévoles 2027 » (opened 9 Dec 2026)
 def MAIL_BENEVOLE(): return VOLUNTEER_FORM
 MEDIA_FORM = 'https://tally.so/r/EqXVMB'  # Tally « Médias & Créateurs 2027 » (opened 10 Dec 2026)
+RUNWAY_FORM = 'https://tally.so/r/1WlZzg'  # Tally « Équipe défilé 2027 » (opened 10 Dec 2026)
 PARTNER_FORM = 'https://tally.so/r/0VxzdQ'   # Tally « Devenir partenaire 2027 » (opened 9 Dec 2026)
 def MAIL_PARTNER():  return PARTNER_FORM
 IG = 'https://www.instagram.com/african.fashion.mob'
@@ -151,6 +152,7 @@ def footer(cur):
                         (url(cur, 'galerie'), 'Galerie')]),
         (L('Participer', 'Get involved'), [(MAIL_EXPO(), L('Exposer sa marque', 'Exhibit your brand')), (MAIL_DEFILE(), L('Créateurs défilé', 'Runway designers')),
                         (MAIL_BENEVOLE(), 'Bénévoles'), (MAIL_PARTNER(), L('Partenaires & sponsors', 'Partners & sponsors')),
+                        (RUNWAY_FORM, L('Équipe défilé', 'Runway team')),
                         (MEDIA_FORM, L('Presse & créateurs', 'Press & creators'))]),
         (L('Infos', 'Info'), [(url(cur, 'official'), L('Informations officielles', 'Official information')),
                    (url(cur, 'official', '#mentions-legales'), L('Mentions légales', 'Legal notice')),
@@ -658,10 +660,11 @@ def contact():
     profiles = [(L('Créateur · Pop-Up', 'Designer · Pop-Up'), L('Exposez et vendez vos pièces lors de nos pop-ups.', 'Exhibit and sell your pieces at our pop-ups.'), L('Candidater', 'Apply'), MAIL_EXPO()),
                 (L('Créateur · Runway Night', 'Designer · Runway Night'), L("Présentez votre collection lors de l'AFMOB Experience.", 'Show your collection at AFMOB Experience.'), L('Postuler', 'Apply'), MAIL_DEFILE()),
                 (L('Mannequin', 'Model'), L('Défilez pour les créateurs africains et afro-diasporiques.', 'Walk for African and Afro-diaspora designers.'), L('Candidatures bientôt ouvertes', 'Applications opening soon'), None),
+                (L('Équipe défilé', 'Runway team'), L('Maquillage, coiffure, stylisme, habillage, backstage : rejoignez l\'équipe du défilé.', 'Makeup, hair, styling, dressing, backstage: join the show team.'), L('Postuler', 'Apply'), RUNWAY_FORM),
                 ('Bénévole', L("Organisation, logistique ou défilé : rejoignez l'équipe.", 'Volunteer for organisation, logistics or the show: join the team.'), L('Nous aider', 'Help us'), MAIL_BENEVOLE()),
                 (L('Presse · Créateurs de contenu', 'Press · Content creators'), L("Journalistes, photographes, vidéastes, créateurs : demandez votre accréditation.", 'Journalists, photographers, videographers, creators: request your accreditation.'), L('Demander', 'Request'), MEDIA_FORM)]
     cards = '\n'.join(
-        f'<div class="line-card{" line-card--wide" if u == MEDIA_FORM else ""}">\n  <div>\n    <p class="t">{E(t)}</p>\n    <p>{E(d)}</p>\n  </div>\n  <div class="btns">\n    '
+        f'<div class="line-card">\n  <div>\n    <p class="t">{E(t)}</p>\n    <p>{E(d)}</p>\n  </div>\n  <div class="btns">\n    '
         + (f'<a class="br br--bur br--sm" href="{u}"{ext(u)}>{b}</a>' if u else f'<span class="br br--sm" aria-disabled="true">{b}</span>')
         + '\n  </div>\n</div>' for t, d, b, u in profiles)
     mails = [(L('Général', 'General'), 'contact@africanfashionmob.com'), (L('Partenariats, presse, lieux', 'Partnerships, press, venues'), 'pro@africanfashionmob.com'),
@@ -674,7 +677,7 @@ def contact():
 <!-- ===== WAYS TO TAKE PART (Tally forms + emails) ===== -->
 <section class="sec">
 {indent(section_head(L('Participer', 'Get involved'), L('Rejoignez <span class="it">le mouvement.</span>', 'Join <span class="it">the movement.</span>')), 2)}
-  <div class="grid-4">
+  <div class="grid-3">
 {indent(cards, 4)}
   </div>
 </section>

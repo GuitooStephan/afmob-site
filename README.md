@@ -105,6 +105,7 @@ To swap in the purchased files, keep the same names and convert .otf → .woff2:
 | Bénévoles | **reopened: new form `https://tally.so/r/8NKVyk`** (`VOLUNTEER_FORM` in build.py) | — |
 | Partenaires & sponsors | **reopened: new form `https://tally.so/r/0VxzdQ`** (`PARTNER_FORM` in build.py) | — |
 | Presse & créateurs | — | **new form `https://tally.so/r/EqXVMB`** (`MEDIA_FORM` in build.py) |
+| Équipe défilé | — | **new form `https://tally.so/r/1WlZzg`** (`RUNWAY_FORM` in build.py) |
 | Mannequin (disabled for now) | — | `https://tally.so/r/QK5JRk` |
 
 **Add a photo to a gallery**: in `tools/build.py`, function `galerie()`, add `(path, L('French caption', 'English caption'))` to the edition's list, then rebuild. The first photo of each grid is shown big.
