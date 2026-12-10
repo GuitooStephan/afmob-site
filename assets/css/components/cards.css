@@ -16,6 +16,10 @@
 .line-card .t    { margin-bottom: 14px; font-family: var(--serif); font-size: 34px; line-height: 1.05; }
 .line-card p     { font-size: 16px; color: var(--soft); }
 .line-card .btns { margin-top: 28px; }
+/* full-width card under a grid (e.g. press & creators on Contact) */
+.line-card--wide { grid-column: 1 / -1; min-height: 0; flex-direction: row; align-items: flex-end; gap: 32px; }
+.line-card--wide .btns { margin-top: 0; flex-shrink: 0; }
+@media (max-width: 640px) { .line-card--wide { flex-direction: column; align-items: flex-start; } .line-card--wide .btns { margin-top: 20px; } }
 
 /* Creator names (Experience → "Ils ont défilé avec nous") */
 .creators { display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1px solid var(--ink); }
