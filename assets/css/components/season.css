@@ -1,0 +1,29 @@
+/* ==========================================================================
+   SEASON — "La Saison 2027" calendar on the home page (#saison)
+   Burgundy tiles, the AFMOB Experience tile in gold (same as the carousel)
+   ========================================================================== */
+
+.season { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+
+.season__tile {
+  display: flex; flex-direction: column; gap: 10px;
+  min-height: 210px; padding: 24px 24px 28px;
+  background: var(--bur); color: var(--white);
+}
+.season__tile .cap { opacity: .85; }
+.season__d {
+  margin-top: auto;
+  font-family: var(--serif); font-size: clamp(52px, 5.2vw, 76px); line-height: .95;
+}
+.season__e { line-height: 1.5; opacity: 1 !important; }
+
+/* The signature event */
+.season__tile--key { background: var(--gold); color: var(--ink); }
+
+@media (max-width: 1100px) { .season { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 820px)  {
+  .season { grid-template-columns: 1fr 1fr; gap: 8px; }
+  .season__tile { min-height: 170px; padding: 18px 16px 20px; }
+  .season__d { font-size: 46px; }
+}
+@media (max-width: 480px)  { .season { grid-template-columns: 1fr; } .season__tile { min-height: 0; } }

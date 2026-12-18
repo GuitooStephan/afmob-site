@@ -96,17 +96,21 @@ To swap in the purchased files, keep the same names and convert .otf → .woff2:
 
 **Ticket link (Billetterie)** → in `tools/build.py`, the `tickets()` function points to `experience/#prochaine`. Make it return the ticketing URL, replace the "Billetterie bientôt disponible" button in `experience()`, then rebuild.
 
-**Reopening a Tally form**: the Participer buttons send an email while the forms are closed. In `tools/build.py`, make the matching `MAIL_…()` function return the form link instead, then rebuild:
+**2027 Tally forms** (constants at the top of `tools/build.py`; change the link there and rebuild). All forms use the dark AFMOB branding in Tally (logo + banner served from `assets/img/forms/`).
 
-| Button | Email now | Tally form |
-|---|---|---|
-| Exposer sa marque / Candidater (Pop-Up) | mode@ | `https://tally.so/r/b519je` |
-| Créateurs défilé (Runway Night) | mode@ | `https://tally.so/r/Zj6z6A` |
-| Bénévoles | **reopened: new form `https://tally.so/r/8NKVyk`** (`VOLUNTEER_FORM` in build.py) | — |
-| Partenaires & sponsors | **reopened: new form `https://tally.so/r/0VxzdQ`** (`PARTNER_FORM` in build.py) | — |
-| Presse & créateurs | — | **new form `https://tally.so/r/EqXVMB`** (`MEDIA_FORM` in build.py) |
-| Équipe défilé | — | **new form `https://tally.so/r/1WlZzg`** (`RUNWAY_FORM` in build.py) |
-| Mannequin (disabled for now) | — | `https://tally.so/r/QK5JRk` |
+| Form | Constant | Tally link | Used on |
+|---|---|---|---|
+| Créateurs 2027 (Pop-Up + Runway Night) | `DESIGNER_FORM` | `https://tally.so/r/VpZRxg` | Contact card, Pop-Up page, yellow CTA bands, footer |
+| Artistes 2027 (performers + exhibiting artists) | `ARTIST_FORM` | `https://tally.so/r/xVQdvr` | Contact card, Pop-Up page, CTA bands (home, Experience, Pop-Up), footer |
+| Casting Mannequins & Modèles 2027 | `CASTING_FORM` | `https://tally.so/r/5XzMVM` | Contact card "Mannequin", footer |
+| Équipe défilé 2027 | `RUNWAY_FORM` | `https://tally.so/r/1WlZzg` | Contact card, footer |
+| Bénévoles 2027 | `VOLUNTEER_FORM` | `https://tally.so/r/8NKVyk` | Contact card, footer |
+| Devenir partenaire 2027 | `PARTNER_FORM` | `https://tally.so/r/0VxzdQ` | Home hero, Experience, footer |
+| Médias & Créateurs 2027 | `MEDIA_FORM` | `https://tally.so/r/EqXVMB` | Contact card, footer |
+
+The `MAIL_EXPO()` / `MAIL_DEFILE()` mailto helpers are no longer used but kept as a fallback.
+
+**2027 season calendar**: `SEASON()` in `tools/build.py` (shown on the home page at `#saison`, styles in `components/season.css`). Edit the list and rebuild; the third value is the event label, the last one `True` = gold tile.
 
 **Add a photo to a gallery**: in `tools/build.py`, function `galerie()`, add `(path, L('French caption', 'English caption'))` to the edition's list, then rebuild. The first photo of each grid is shown big.
 

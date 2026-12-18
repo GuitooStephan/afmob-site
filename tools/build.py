@@ -27,7 +27,7 @@ def q(text):                      # quotation marks: « … » in French, “…
     return L(f'« {text} »', f'“{text}”')
 
 # ---------------------------------------------------------------- links
-# Tally forms are closed → email for now (see README to switch back)
+# mailto helpers (kept as fallback; all 2027 applications now go through the Tally forms below)
 def mail(address, subject_fr, subject_en):
     return f'mailto:{address}?subject={quote(L(subject_fr, subject_en))}'
 def MAIL_EXPO():     return mail('mode@africanfashionmob.com', 'Exposer au Pop-Up AFMOB', 'Exhibit at the AFMOB Pop-Up')
@@ -37,6 +37,9 @@ def MAIL_BENEVOLE(): return VOLUNTEER_FORM
 MEDIA_FORM = 'https://tally.so/r/EqXVMB'  # Tally « Médias & Créateurs 2027 » (opened 10 Dec 2026)
 RUNWAY_FORM = 'https://tally.so/r/1WlZzg'  # Tally « Équipe défilé 2027 » (opened 10 Dec 2026)
 PARTNER_FORM = 'https://tally.so/r/0VxzdQ'   # Tally « Devenir partenaire 2027 » (opened 9 Dec 2026)
+DESIGNER_FORM = 'https://tally.so/r/VpZRxg'  # Tally « Créateurs 2027 » (Pop-Up + Runway Night, opened 18 Dec 2026)
+ARTIST_FORM = 'https://tally.so/r/xVQdvr'    # Tally « Artistes 2027 » (performers + exhibiting artists, opened 18 Dec 2026)
+CASTING_FORM = 'https://tally.so/r/5XzMVM'   # Tally « Casting Mannequins & Modèles 2027 » (opened 18 Dec 2026)
 def MAIL_PARTNER():  return PARTNER_FORM
 IG = 'https://www.instagram.com/african.fashion.mob'
 TT = 'https://www.tiktok.com/@african.fashion.m'
@@ -149,8 +152,9 @@ def footer(cur):
     cols = [
         (L('Navigation', 'Navigation'), [(url(cur, 'home'), L('Accueil', 'Home')), (url(cur, 'about'), "L'AFMOB & mission"),
                         (url(cur, 'experience'), 'AFMOB Experience'), (url(cur, 'popup'), 'Pop-Up Store'),
-                        (url(cur, 'galerie'), 'Galerie')]),
-        (L('Participer', 'Get involved'), [(MAIL_EXPO(), L('Exposer sa marque', 'Exhibit your brand')), (MAIL_DEFILE(), L('Créateurs défilé', 'Runway designers')),
+                        (url(cur, 'galerie'), 'Galerie'), (url(cur, 'home', '#saison'), L('Saison 2027', '2027 Season'))]),
+        (L('Participer', 'Get involved'), [(DESIGNER_FORM, L('Créateurs', 'Designers')), (ARTIST_FORM, L('Artistes', 'Artists')),
+                        (CASTING_FORM, L('Casting mannequins', 'Model casting')),
                         (MAIL_BENEVOLE(), 'Bénévoles'), (MAIL_PARTNER(), L('Partenaires & sponsors', 'Partners & sponsors')),
                         (RUNWAY_FORM, L('Équipe défilé', 'Runway team')),
                         (MEDIA_FORM, L('Presse & créateurs', 'Press & creators'))]),
@@ -273,12 +277,15 @@ def section_head(label, title, label_cls='c-bur', right=''):
   </div>{r}
 </div>'''
 
-def cta_band(t1, t2, label, href):
+def cta_band(t1, t2, label, href, label2=None, href2=None):
+    second = f'\n      <a class="br" href="{href2}"{ext(href2)}>{label2}</a>' if label2 else ''
     return f'''<!-- ===== CALL TO ACTION (yellow band) ===== -->
 <section class="sec sec--gold">
   <div class="head head--flat">
     <h2 class="h1 cta-title">{t1} <span class="it">{t2}</span></h2>
-    <a class="br" href="{href}"{ext(href)}>{label}</a>
+    <div class="btns">
+      <a class="br" href="{href}"{ext(href)}>{label}</a>{second}
+    </div>
   </div>
 </section>'''
 
@@ -301,6 +308,29 @@ def TESTIMONIALS():  # Tally "Bilan post-événement – Pop-Up AFMOB" — conse
                                     "It was a good experience and a lovely initiative. I don't regret taking part.")),
     ]
 CREATORS = ['LPOB', 'Libali', 'Maison Kabia', 'Kiaz Africa']
+def SEASON():  # 2027 calendar (same as the Instagram carousel « La Saison 2027 »)
+    return [(L('Mars', 'March'), '06', L('Meetup · Fashion Week femme', "Meetup · Women's Fashion Week"), False),
+            (L('Avril', 'April'), '03', L('Casting mannequins', 'Model casting'), False),
+            (L('Mai', 'May'), '29', L('AFMOB Experience · Le MOB + Runway Night', 'AFMOB Experience · Le MOB + Runway Night'), True),
+            (L('Juin', 'June'), '12–13', L('Pop-Up Store printemps-été', 'Spring-summer Pop-Up Store'), False),
+            (L('Juillet', 'July'), '24', 'Summer Meetup', False),
+            (L('Octobre', 'October'), '02', L('Dîner Fashion Week', 'Fashion Week dinner'), False),
+            (L('Octobre', 'October'), '31', L('Lagos Fashion Week · Watch party', 'Lagos Fashion Week · Watch party'), False),
+            (L('Novembre', 'November'), '27–28', L('Pop-Up Store automne-hiver', 'Autumn-winter Pop-Up Store'), False),
+            (L('Décembre', 'December'), '11', L("Dakar Fashion Week · Watch party & dîner de fin d'année", 'Dakar Fashion Week · Watch party & end-of-year dinner'), False)]
+
+def season():
+    tiles = '\n'.join(
+        f'<div class="season__tile{" season__tile--key" if key else ""} rv">\n  <p class="cap">{m}</p>\n  <p class="season__d">{d}</p>\n  <p class="cap season__e">{E(e)}</p>\n</div>'
+        for m, d, e, key in SEASON())
+    return f'''<!-- ===== 2027 SEASON (calendar, same as the Instagram carousel) ===== -->
+<section class="sec" id="saison">
+{indent(section_head(L('Calendrier officiel · Paris', 'Official calendar · Paris'), L('La Saison <span class="it">2027</span>', 'The 2027 <span class="it">Season</span>'), 'c-bur', f'<p class="cap c-muted">{L("9 rendez-vous · mode africaine · afro-diaspora", "9 events · African fashion · Afro-diaspora")}</p>'), 2)}
+  <div class="season">
+{indent(tiles, 4)}
+  </div>
+  <p class="cap c-muted mt-5">{L('Lieux et billetterie à venir', 'Venues and tickets coming soon')}</p>
+</section>'''
 
 def stats_editions(cur):
     stats = '\n'.join(f'<div class="stat rv">\n  <div class="n">{n}</div>\n  <p class="cap">{E(l)}</p>\n</div>' for n, l in STATS())
@@ -399,6 +429,8 @@ def home():
   </div>
 </section>
 
+{season()}
+
 {stats_editions(c)}
 
 <!-- ===== GALLERY PREVIEW (photos open full screen) ===== -->
@@ -413,7 +445,7 @@ def home():
   <p class="center mt-6"><a class="br br--bur" href="{url(c, 'galerie')}">{L('Voir toute la galerie', 'View the full gallery')}</a></p>
 </section>
 
-{cta_band(L('Vous êtes créateur', 'Are you a designer'), L('ou marque ?', 'or a brand?'), L("Exposer avec l'AFMOB", 'Exhibit with AFMOB'), MAIL_EXPO())}'''
+{cta_band(L('Créateur, marque', 'Designer, brand'), L('ou artiste ?', 'or artist?'), L('Créateurs', 'Designers'), DESIGNER_FORM, L('Artistes', 'Artists'), ARTIST_FORM)}'''
     return page(c, L('AFMOB — African Fashion Mob · La mode africaine à la rencontre du monde', 'AFMOB — African Fashion Mob · African fashion meets the world'),
                 L("African Fashion Mob (AFMOB) : association parisienne qui célèbre la mode africaine. AFMOB Experience (MOB + Runway Night), Pop-Up Store et rendez-vous communautaires.",
                   "African Fashion Mob (AFMOB) is a Paris-based non-profit celebrating African fashion: AFMOB Experience (MOB + Runway Night), Pop-Up Store and community gatherings."),
@@ -492,7 +524,9 @@ def experience():
       <p class="address">pro@africanfashionmob.com</p>
     </div>
   </div>
-</section>'''
+</section>
+
+{cta_band(L('Créateur ou artiste', 'Designer or artist'), L('sur scène le 29 mai ?', 'on stage on 29 May?'), L('Créateurs', 'Designers'), DESIGNER_FORM, L('Artistes', 'Artists'), ARTIST_FORM)}'''
     return page(c, 'AFMOB Experience',
                 L("AFMOB Experience : l'événement signature de l'AFMOB, une journée chaque année. Le MOB l'après-midi, la Runway Night le soir. Prochaine édition le 29 mai 2027 à Paris.",
                   "AFMOB Experience: AFMOB's signature event, one day every year. Le MOB in the afternoon, Runway Night in the evening. Next edition on 29 May 2027 in Paris."),
@@ -528,7 +562,8 @@ def popup():
                                 'Venue and programme coming soon. Follow us on Instagram to be the first to know.')}</p>
       <div class="btns mt-5">
         <a class="br br--bur" href="{IG}" target="_blank" rel="noopener">{L('Être prévenu', 'Get notified')}</a>
-        <a class="br" href="{MAIL_EXPO()}">{L('Exposer en tant que marque', 'Exhibit as a brand')}</a>
+        <a class="br" href="{DESIGNER_FORM}"{ext(DESIGNER_FORM)}>{L('Exposer en tant que marque', 'Exhibit as a brand')}</a>
+        <a class="br" href="{ARTIST_FORM}"{ext(ARTIST_FORM)}>{L("Exposer en tant qu'artiste", 'Exhibit as an artist')}</a>
       </div>
     </div>
     <div class="duo duo--fixed">
@@ -552,7 +587,7 @@ def popup():
   </div>
 </section>
 
-{cta_band(L('Exposer', 'Exhibit'), L('au prochain pop-up ?', 'at the next pop-up?'), L('Candidater', 'Apply'), MAIL_EXPO())}'''
+{cta_band(L('Exposer', 'Exhibit'), L('au prochain pop-up ?', 'at the next pop-up?'), L('Créateurs', 'Designers'), DESIGNER_FORM, L('Artistes', 'Artists'), ARTIST_FORM)}'''
     return page(c, 'Pop-Up Store',
                 L("AFMOB Pop-Up Store : des créateurs afro et afro-diasporiques en vente directe, expositions, DJ sets et rencontres. Prochain pop-up les 12 & 13 juin 2027.",
                   "AFMOB Pop-Up Store: African and Afro-diaspora designers, direct sales, exhibitions, DJ sets and meetups. Next pop-up on 12 & 13 June 2027."),
@@ -657,11 +692,11 @@ def galerie():
 
 def contact():
     c = 'contact'
-    profiles = [(L('Créateur · Pop-Up', 'Designer · Pop-Up'), L('Exposez et vendez vos pièces lors de nos pop-ups.', 'Exhibit and sell your pieces at our pop-ups.'), L('Candidater', 'Apply'), MAIL_EXPO()),
-                (L('Créateur · Runway Night', 'Designer · Runway Night'), L("Présentez votre collection lors de l'AFMOB Experience.", 'Show your collection at AFMOB Experience.'), L('Postuler', 'Apply'), MAIL_DEFILE()),
-                (L('Mannequin', 'Model'), L('Défilez pour les créateurs africains et afro-diasporiques.', 'Walk for African and Afro-diaspora designers.'), L('Candidatures bientôt ouvertes', 'Applications opening soon'), None),
+    profiles = [(L('Créateur · Marque', 'Designer · Brand'), L("Exposez au Pop-Up ou présentez votre collection à la Runway Night.", 'Exhibit at the Pop-Up or show your collection at the Runway Night.'), L('Candidater', 'Apply'), DESIGNER_FORM),
+                (L('Artiste', 'Artist'), L("Performez à l'AFMOB Experience ou exposez vos œuvres au Pop-Up.", 'Perform at AFMOB Experience or exhibit your work at the Pop-Up.'), L('Candidater', 'Apply'), ARTIST_FORM),
+                (L('Mannequin', 'Model'), L('Défilez pour les créateurs africains et afro-diasporiques.', 'Walk for African and Afro-diaspora designers.'), L('Postuler', 'Apply'), CASTING_FORM),
                 (L('Équipe défilé', 'Runway team'), L('Maquillage, coiffure, stylisme, habillage, backstage : rejoignez l\'équipe du défilé.', 'Makeup, hair, styling, dressing, backstage: join the show team.'), L('Postuler', 'Apply'), RUNWAY_FORM),
-                ('Bénévole', L("Organisation, logistique ou défilé : rejoignez l'équipe.", 'Volunteer for organisation, logistics or the show: join the team.'), L('Nous aider', 'Help us'), MAIL_BENEVOLE()),
+                (L('Bénévole', 'Volunteer'), L("Organisation, logistique ou défilé : rejoignez l'équipe.", 'Volunteer for organisation, logistics or the show: join the team.'), L('Nous aider', 'Help us'), MAIL_BENEVOLE()),
                 (L('Presse · Créateurs de contenu', 'Press · Content creators'), L("Journalistes, photographes, vidéastes, créateurs : demandez votre accréditation.", 'Journalists, photographers, videographers, creators: request your accreditation.'), L('Demander', 'Request'), MEDIA_FORM)]
     cards = '\n'.join(
         f'<div class="line-card">\n  <div>\n    <p class="t">{E(t)}</p>\n    <p>{E(d)}</p>\n  </div>\n  <div class="btns">\n    '
