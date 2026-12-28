@@ -108,6 +108,8 @@ To swap in the purchased files, keep the same names and convert .otf → .woff2:
 | Devenir partenaire 2027 | `PARTNER_FORM` | `https://tally.so/r/0VxzdQ` | Home hero, Experience, footer |
 | Médias & Créateurs 2027 | `MEDIA_FORM` | `https://tally.so/r/EqXVMB` | Contact card, footer |
 
+**Newsletter:** Brevo sign-up form (French only), constant `NEWSLETTER_FORM`. Used under the 2027 calendar on the home page and in the footer.
+
 The `MAIL_EXPO()` / `MAIL_DEFILE()` mailto helpers are no longer used but kept as a fallback.
 
 **2027 season calendar**: `SEASON()` in `tools/build.py` (shown on the home page at `#saison`, styles in `components/season.css`). Edit the list and rebuild; the third value is the event label, the last one `True` = gold tile.

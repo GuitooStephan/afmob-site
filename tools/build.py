@@ -40,6 +40,7 @@ PARTNER_FORM = 'https://tally.so/r/0VxzdQ'   # Tally « Devenir partenaire 2027 
 DESIGNER_FORM = 'https://tally.so/r/VpZRxg'  # Tally « Créateurs 2027 » (Pop-Up + Runway Night, opened 18 Dec 2026)
 ARTIST_FORM = 'https://tally.so/r/xVQdvr'    # Tally « Artistes 2027 » (performers + exhibiting artists, opened 18 Dec 2026)
 CASTING_FORM = 'https://tally.so/r/5XzMVM'   # Tally « Casting Mannequins & Modèles 2027 » (opened 18 Dec 2026)
+NEWSLETTER_FORM = 'https://509df1a6.sibforms.com/serve/MUIFAAVsTYvmPYgLJPaN4QXuqVG3jEkPSlis9R-DJ7xsonorl9TqHTiU4CdlVuFy-fYMjP7zpjIfkH-UpqtA0U3I2-JKDX2lFnbVxCzZ0r6MSsjaqUGA73kZamBdEyMWmRaIYmYY5jhrq5fvApEWCULFZMX4HFqmDpv10tIl28OxcSKMuctXrfh3Xk8x2IQDmlcpdSFWFb5AneoWaA=='  # Brevo sign-up form « Actualites AFMOB » (French only, double opt-in, opened 28 Dec 2026)
 def MAIL_PARTNER():  return PARTNER_FORM
 IG = 'https://www.instagram.com/african.fashion.mob'
 TT = 'https://www.tiktok.com/@african.fashion.m'
@@ -160,7 +161,8 @@ def footer(cur):
                         (MEDIA_FORM, L('Presse & créateurs', 'Press & creators'))]),
         (L('Infos', 'Info'), [(url(cur, 'official'), L('Informations officielles', 'Official information')),
                    (url(cur, 'official', '#mentions-legales'), L('Mentions légales', 'Legal notice')),
-                   (url(cur, 'contact'), 'Contact')])]
+                   (url(cur, 'contact'), 'Contact'),
+                   (NEWSLETTER_FORM, 'Newsletter')])]
     col_html = '\n'.join(
         f'<div>\n  <h4 class="cap">{h}</h4>\n  <ul>\n'
         + '\n'.join(f'    <li><a href="{href}"{ext(href) if href.startswith(("http", "mailto")) else ""}>{E(t)}</a></li>' for href, t in items)
@@ -329,7 +331,13 @@ def season():
   <div class="season">
 {indent(tiles, 4)}
   </div>
-  <p class="cap c-muted mt-5">{L('Lieux et billetterie à venir', 'Venues and tickets coming soon')}</p>
+  <div class="season__news">
+    <div>
+      <p class="cap c-muted">{L('Lieux et billetterie à venir', 'Venues and tickets coming soon')}</p>
+      <p class="season__pitch">{L("Soyez prévenu·e par e-mail dès l'ouverture de la billetterie.", 'Get an email as soon as tickets go on sale (newsletter in French).')}</p>
+    </div>
+    <a class="br br--bur" href="{NEWSLETTER_FORM}"{ext(NEWSLETTER_FORM)}>{L('Être prévenu·e', 'Get notified')}</a>
+  </div>
 </section>'''
 
 def stats_editions(cur):
